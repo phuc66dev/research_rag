@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { LuArrowLeft, LuArrowUp, LuBookOpen, LuFileText, LuLoaderCircle, LuMessageSquare, LuPlus, LuRefreshCw, LuSparkles, LuSquare } from 'react-icons/lu';
 import { api, ApiError } from '../../api/client';
 import { streamChat } from '../../api/chat';
 import { documentsApi } from '../../api/documents';
@@ -7,6 +8,7 @@ import { readySelection } from '../documents/presentation';
 import type { DocumentItem } from '../documents/types';
 import { historyApi } from '../history/api';
 import type { ChatMessage, ChatSession, CitationSource } from '../history/types';
+import { CitationPdfPage } from './CitationPdfPage';
 import './study.css';
 
 interface Props {
@@ -30,6 +32,28 @@ function sessionUrl(workspaceId: string, sessionId: string) {
   window.history.replaceState(null, '', `#study?${params}`);
 }
 
+function CitationButton({ citation, index, onOpen }: {
+  citation: CitationSource;
+  index: number;
+  onOpen: (source: CitationSource) => void;
+}) {
+  const page = citation.page_number ? ` · Trang ${citation.page_number}` : '';
+  const label = `Nguồn ${index}: ${citation.document_title}${page}`;
+  return <button type="button" className="study-citation-marker" aria-label={label}
+    title={label} onClick={() => onOpen(citation)}>{index}</button>;
+}
+
+function MessageContent({ message, onOpen }: {
+  message: ChatMessage;
+  onOpen: (source: CitationSource) => void;
+}) {
+  return message.role === 'assistant' ? message.content.split(/(\[\d+\])/g).map((part, position) => {
+    const index = position % 2 ? Number(part.slice(1, -1)) : 0;
+    const citation = message.sources[index - 1];
+    return citation ? <CitationButton key={position} citation={citation} index={index} onOpen={onOpen} /> : part;
+  }) : message.content;
+}
+
 export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocuments }: Props) {
   const [name, setName] = useState('Sổ tay môn học');
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
@@ -42,7 +66,8 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [stage, setStage] = useState('');
+  const [activeAnswerId, setActiveAnswerId] = useState<string | null>(null);
+  const [panel, setPanel] = useState<'sources' | 'chat'>('chat');
   const [revision, setRevision] = useState(0);
   const [source, setSource] = useState<CitationSource | null>(null);
   const [sourceError, setSourceError] = useState('');
@@ -107,7 +132,7 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
       const blob = await response.blob();
       if (controller.signal.aborted) return;
       localUrl = URL.createObjectURL(blob);
-      setPdfUrl(`${localUrl}#page=${source.page_number || 1}`);
+      setPdfUrl(localUrl);
     }).catch(cause => { if (!controller.signal.aborted) setSourceError(errorMessage(cause)); });
     return () => { controller.abort(); if (localUrl) URL.revokeObjectURL(localUrl); };
   }, [source]);
@@ -119,7 +144,7 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
       const detail = id ? await historyApi.getSessionDetail(id) : null;
       if (!mounted.current) return;
       if (detail && detail.workspace_id !== workspaceId) throw new Error('Hội thoại không thuộc sổ tay.');
-      setSessionId(id); setMessages(detail?.messages || []); setStage('');
+      setSessionId(id); setMessages(detail?.messages || []);
       if (detail) {
         const last = detail.messages.filter(item => item.role === 'user').at(-1);
         setSelected(readySelection(documents, last?.sources.map(item => item.document_id) || []));
@@ -133,7 +158,7 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
     const query = draft.trim();
     const ids = readySelection(documents, selected);
     if (pending.current || loading || !query || query.length > 4000 || !ids.length) return;
-    pending.current = true; setBusy(true); setError(''); setStage('Đang gửi câu hỏi…');
+    pending.current = true; setBusy(true); setError('');
     const controller = new AbortController(); stream.current = controller;
     const temporaryId = crypto.randomUUID();
     let optimistic = false;
@@ -153,6 +178,7 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
       if (controller.signal.aborted) return;
       const now = new Date().toISOString();
       const base = { session_id: currentId, created_at: now, sources: [], status: 'completed' as const };
+      setActiveAnswerId(temporaryId);
       setMessages(values => [...values,
         { ...base, id: crypto.randomUUID(), role: 'user', content: query },
         { ...base, id: temporaryId, role: 'assistant', content: '', status: 'interrupted' },
@@ -163,17 +189,15 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
         workspace_id: workspaceId, document_ids: ids, query, mode: 'strict',
       }, controller.signal)) {
         if (!mounted.current) return;
-        if (event.event === 'status') setStage(event.data.stage === 'retrieving' ? 'Đang tìm nguồn…' : 'AI đang trả lời…');
         if (event.event === 'citations') updateAnswer({ sources: event.data.citations });
         if (event.event === 'token') { answer += event.data.text; updateAnswer({ content: answer }); }
         if (event.event === 'done') { completed = true; updateAnswer({ status: 'completed' }); }
       }
-      if (completed && mounted.current) { setDraft(''); setStage('Đã lưu hội thoại.'); }
+      if (completed && mounted.current) setDraft('');
     } catch (cause) {
       if (mounted.current) {
         updateAnswer({ status: controller.signal.aborted ? 'interrupted' : 'error' });
         setError(controller.signal.aborted ? 'Đã dừng trả lời. Nội dung đã nhận được giữ lại.' : errorMessage(cause));
-        setStage('');
       }
     } finally {
       // Reload server truth to avoid duplicating optimistic messages on a failed POST.
@@ -188,24 +212,47 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
         historyApi.listWorkspaceSessions(workspaceId).then(page => {
           if (mounted.current) { setSessions(page.items); setHasMore(page.hasMore); }
         }).catch(() => {});
-        setBusy(false); composer.current?.focus();
+        setActiveAnswerId(null); setBusy(false); composer.current?.focus();
       }
       pending.current = false; stream.current = null;
     }
   }
 
   return <section className="study-page" aria-labelledby="study-title">
-    <header className="study-header"><div><button type="button" onClick={onBack}>← Sổ tay môn học</button>
-      <h1 id="study-title">{name}</h1></div>
-      <button type="button" onClick={() => void openSession('')} disabled={busy || loading}>Hội thoại mới</button></header>
-    <div className="study-grid"><aside>
-      <DocumentSources documents={documents} selectedIds={selected} onChange={setSelected} loading={loading} />
-      <button type="button" onClick={onOpenDocuments}>Quản lý tài liệu</button>
-      <button type="button" disabled={busy || loading} onClick={async () => {
+    <header className="study-header">
+      <div className="study-title-group">
+        <button type="button" className="study-back" onClick={onBack} aria-label="Về Sổ tay môn học">
+          <LuArrowLeft size={19} aria-hidden="true" />
+        </button>
+        <div><h1 id="study-title">{name}</h1><p>Không gian học tập môn học</p></div>
+      </div>
+    </header>
+    <div className="study-panel-switch" role="group" aria-label="Khu vực học tập">
+      <button type="button" aria-pressed={panel === 'sources'} aria-controls="study-sources-panel" onClick={() => setPanel('sources')}>
+        <LuFileText size={16} aria-hidden="true" /> Tài liệu
+      </button>
+      <button type="button" aria-pressed={panel === 'chat'} aria-controls="study-chat-panel" onClick={() => setPanel('chat')}>
+        <LuMessageSquare size={16} aria-hidden="true" /> Hỏi đáp AI
+      </button>
+    </div>
+    <div className="study-grid" data-panel={panel}><aside className="study-sidebar" id="study-sources-panel">
+      <DocumentSources documents={documents} selectedIds={selected} onChange={setSelected} loading={loading}
+        actions={<>
+          <button type="button" onClick={onOpenDocuments} title="Quản lý tài liệu" aria-label="Quản lý tài liệu">
+            <LuPlus size={18} aria-hidden="true" />
+          </button>
+          <button type="button" title="Tải lại nguồn" aria-label="Tải lại nguồn" disabled={busy || loading} onClick={async () => {
         try { const docs = await documentsApi.list(workspaceId); if (mounted.current) { setDocuments(docs); setSelected(readySelection(docs, selected)); } }
         catch (cause) { if (mounted.current) setError(errorMessage(cause)); }
-      }}>Tải lại nguồn</button>
-    </aside><section className="study-chat" aria-label="Trợ lý AI">
+          }}><LuRefreshCw size={16} aria-hidden="true" /></button>
+        </>} />
+    </aside><section className="study-chat" id="study-chat-panel" aria-label="Trợ lý AI">
+      <header className="study-panel-heading">
+        <h2><LuSparkles size={19} aria-hidden="true" /> Trợ lý AI</h2>
+        <button className="study-primary" type="button" onClick={() => void openSession('')} disabled={busy || loading}>
+          <LuPlus size={16} aria-hidden="true" /> Hội thoại mới
+        </button>
+      </header>
       <div className="study-session-picker"><label htmlFor="study-session">Cuộc hội thoại</label>
         <select id="study-session" value={sessionId} disabled={busy || loading}
           onChange={event => void openSession(event.target.value)}>
@@ -221,47 +268,63 @@ export function StudyView({ workspaceId, initialSessionId, onBack, onOpenDocumen
       </div>
       <div className="study-messages" ref={log} role="log" aria-label="Tin nhắn" aria-live="off">
         {loading && <p role="status">Đang tải cuộc hội thoại…</p>}
-        {!loading && !messages.length && <div className="study-empty"><h2>Hỏi từ tài liệu của bạn</h2>
-          <p>Chọn nguồn bên cạnh, sau đó đặt câu hỏi. Câu trả lời và nguồn trích dẫn sẽ được lưu trong lịch sử.</p></div>}
+        {!loading && !messages.length && <div className="study-empty">
+          <h2>Hỏi từ tài liệu của bạn</h2>
+          <p>Chọn nguồn tài liệu, sau đó đặt câu hỏi. Câu trả lời và nguồn trích dẫn sẽ được lưu trong lịch sử.</p></div>}
         {messages.map(message => <article key={message.id} className={`study-message ${message.role}`}>
-          <strong>{message.role === 'user' ? 'Bạn' : 'Trợ lý AI'}</strong>
-          <p>{message.content || (busy ? 'Đang chuẩn bị câu trả lời…' : 'Chưa nhận được nội dung trả lời.')}</p>
-          {message.role === 'assistant' && message.status !== 'completed' && <small>
+          <header className="study-message-author">
+            {message.role === 'assistant' && <span aria-hidden="true"><LuSparkles size={14} /></span>}
+            <strong>{message.role === 'user' ? 'Bạn' : 'Trợ lý AI'}</strong>
+          </header>
+          {message.id === activeAnswerId && message.status === 'interrupted' && !message.content
+            ? <div className="study-answer-loader" role="status" aria-label="Đang tạo câu trả lời">
+                <LuLoaderCircle size={20} aria-hidden="true" />
+              </div>
+            : <p>{message.content ? <MessageContent message={message} onOpen={setSource} />
+              : 'Chưa nhận được nội dung trả lời.'}</p>}
+          {message.role === 'assistant' && message.status !== 'completed' &&
+            (message.id !== activeAnswerId || message.status === 'error') && <small>
             {message.status === 'error' ? 'Lỗi khi trả lời' : 'Chưa hoàn tất'}
           </small>}
-          {message.role === 'assistant' && !!message.sources.length && <div className="study-citations">
-            {message.sources.map((citation, index) => <button type="button" key={`${citation.id}-${index}`}
-              onClick={() => setSource(citation)}>[{index + 1}] {citation.document_title}{citation.page_number ? ` · Trang ${citation.page_number}` : ''}</button>)}
-          </div>}
         </article>)}
       </div>
-      <div className="study-feedback"><p role="status">{stage}</p>
-        {error && <div role="alert"><p>{error}</p><button type="button" disabled={busy || loading}
-          onClick={() => sessionId ? void openSession(sessionId) : setRevision(value => value + 1)}>Tải lại hội thoại</button></div>}</div>
+      {error && <div className="study-feedback"><div role="alert"><p>{error}</p>
+        <button type="button" disabled={busy || loading}
+          onClick={() => sessionId ? void openSession(sessionId) : setRevision(value => value + 1)}>Tải lại hội thoại</button>
+      </div></div>}
       <form className="study-composer" onSubmit={event => { event.preventDefault(); void send(); }}>
-        <label htmlFor="study-question">Câu hỏi của bạn</label>
-        <textarea ref={composer} id="study-question" value={draft} maxLength={4000} rows={3} disabled={busy}
-          placeholder="Ví dụ: Giải thích khái niệm chính trong bài giảng…"
+        <div className="study-input-surface">
+          <button className="study-composer-action" type="button" onClick={onOpenDocuments}
+            title="Quản lý tài liệu" aria-label="Quản lý tài liệu"><LuPlus size={21} aria-hidden="true" /></button>
+          <textarea ref={composer} id="study-question" aria-label="Câu hỏi của bạn" aria-describedby="study-provider-note"
+            value={draft} maxLength={4000} rows={1} disabled={busy}
+          placeholder="Hỏi về tài liệu đã chọn…"
           onChange={event => setDraft(event.target.value)} onKeyDown={event => {
             if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
               event.preventDefault(); event.currentTarget.form?.requestSubmit();
             }
           }} />
-        <p className="study-help">Câu hỏi và đoạn tài liệu liên quan được gửi đến nhà cung cấp AI do backend cấu hình. Kiểm tra nguồn trước khi sử dụng câu trả lời.</p>
-        <div className="study-send"><small>{draft.length}/4000 · Shift+Enter để xuống dòng</small>
-          {busy ? <button key="stop" type="button" onClick={event => {
+          {busy ? <button key="stop" className="study-composer-action study-primary" type="button"
+            aria-label="Dừng trả lời" title="Dừng trả lời" onClick={event => {
             event.preventDefault(); stream.current?.abort();
-          }}>Dừng trả lời</button>
-            : <button key="send" className="study-primary" type="submit" disabled={loading || !draft.trim() || !readySelection(documents, selected).length}>Gửi câu hỏi</button>}</div>
+          }}><LuSquare size={16} aria-hidden="true" /></button>
+            : <button key="send" className="study-composer-action study-primary" type="submit"
+              aria-label="Gửi câu hỏi" title="Gửi câu hỏi"
+              disabled={loading || !draft.trim() || !readySelection(documents, selected).length}>
+              <LuArrowUp size={20} aria-hidden="true" /></button>}
+        </div>
+        <p className="study-help" id="study-provider-note">Câu hỏi và các đoạn nguồn liên quan được gửi đến nhà cung cấp AI.</p>
       </form>
     </section></div>
     <dialog ref={popup} className="study-source-dialog" onClose={() => setSource(null)} aria-labelledby="study-source-title">
       <header><h2 id="study-source-title">{source?.document_title}</h2>
         <button type="button" autoFocus onClick={() => popup.current?.close()}>Đóng nguồn</button></header>
-      <p>{source?.page_number ? `Trang ${source.page_number}. ` : ''}Chưa có tọa độ để tô sáng chính xác đoạn trích.</p>
       {!sourceError && <blockquote>{source?.snippet}</blockquote>}
       {sourceError ? <p role="alert">{sourceError}</p> : pdfUrl
-        ? <iframe title="Tài liệu PDF nguồn" src={pdfUrl} /> : <p role="status">Đang mở tài liệu…</p>}
+        ? source?.page_number
+          ? <CitationPdfPage key={pdfUrl} url={pdfUrl} pageNumber={source.page_number} snippet={source.snippet} />
+          : <iframe title="Tài liệu PDF nguồn" src={pdfUrl} />
+        : <p role="status">Đang mở tài liệu…</p>}
     </dialog>
   </section>;
 }

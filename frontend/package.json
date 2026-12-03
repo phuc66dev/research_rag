@@ -14,8 +14,10 @@
     "test": "node --experimental-strip-types --test src/api/*.test.ts"
   },
   "dependencies": {
+    "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

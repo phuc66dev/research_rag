@@ -1,3 +1,4 @@
+import { LuUpload } from 'react-icons/lu';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../../api/client';
 import { documentsApi } from '../../api/documents';
@@ -120,7 +121,7 @@ export function DocumentsView({ initialWorkspaceId, onCreateWorkspace }: Props =
     }}>
       <div className="document-dropzone" onDragOver={event => event.preventDefault()}
         onDrop={event => { event.preventDefault(); if (!busy) chooseFile(event.dataTransfer.files[0]); }}>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" /></svg>
+        <LuUpload size={28} aria-hidden="true" />
         <label htmlFor="document-upload">Kéo thả PDF vào đây hoặc chọn tệp</label>
         <input ref={fileInput} id="document-upload" type="file" accept=".pdf,application/pdf"
           disabled={busy || !workspaceId} onChange={event => chooseFile(event.target.files?.[0])} />

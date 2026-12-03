@@ -1,3 +1,4 @@
+import { LuX, LuBell, LuBookOpen, LuCircleHelp, LuEllipsis, LuFileText, LuHistory, LuLogOut, LuSettings, LuUser } from 'react-icons/lu';
 import React, { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../features/auth/AuthContext';
 import { HistoryView } from '../features/history/HistoryView';
@@ -5,7 +6,7 @@ import { DocumentsView } from '../features/documents/DocumentsView';
 import { WorkspacesView } from '../features/workspaces/WorkspacesView';
 import { StudyView } from '../features/study/StudyView';
 
-export type NavItem = 'workspaces' | 'documents' | 'drive' | 'history';
+export type NavItem = 'workspaces' | 'documents' | 'history';
 
 interface AppShellProps {
   children?: React.ReactNode;
@@ -100,9 +101,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         {/* Brand */}
         <div className="sidebar-brand">
           <div className="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
-            </svg>
+            <LuBookOpen size={22} aria-hidden="true" />
           </div>
           <div className="brand-info">
             <span className="brand-name">EduRAG-VN</span>
@@ -119,9 +118,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             onClick={() => handleNavClick('workspaces')}
           >
             <span className="nav-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
-              </svg>
+              <LuBookOpen size={18} aria-hidden="true" />
             </span>
             <span className="nav-label">Sổ tay môn học</span>
           </button>
@@ -132,25 +129,9 @@ export const AppShell: React.FC<AppShellProps> = ({
             onClick={() => handleNavClick('documents')}
           >
             <span className="nav-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h6" />
-              </svg>
+              <LuFileText size={18} aria-hidden="true" />
             </span>
             <span className="nav-label">Tài liệu của tôi</span>
-          </button>
-
-          <button
-            type="button"
-            className={`nav-item-btn ${activeItem === 'drive' ? 'active' : ''}`}
-            onClick={() => handleNavClick('drive')}
-          >
-            <span className="nav-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m8 3 7 0 7 12-3.5 6H5L1.5 15Zm0 0 7 12M15 3 5 21M1.5 15H22" />
-              </svg>
-            </span>
-            <span className="nav-label">Google Drive</span>
-            <span className="nav-soon-badge">Sắp có</span>
           </button>
 
           <button
@@ -159,9 +140,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             onClick={() => handleNavClick('history')}
           >
             <span className="nav-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7M12 7v5l3 2" />
-              </svg>
+              <LuHistory size={18} aria-hidden="true" />
             </span>
             <span className="nav-label">Lịch sử hỏi AI</span>
           </button>
@@ -187,10 +166,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span className="menu-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
+                  <LuUser size={16} aria-hidden="true" />
                 </span>
                 <span>Hồ sơ tài khoản</span>
               </button>
@@ -205,10 +181,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span className="menu-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                  </svg>
+                  <LuBell size={16} aria-hidden="true" />
                 </span>
                 <span>Thông báo</span>
                 <span className="menu-badge">3</span>
@@ -224,10 +197,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span className="menu-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                  </svg>
+                  <LuSettings size={16} aria-hidden="true" />
                 </span>
                 <span>Cài đặt</span>
               </button>
@@ -242,11 +212,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 }}
               >
                 <span className="menu-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                    <line x1="12" y1="17" x2="12.01" y2="17" />
-                  </svg>
+                  <LuCircleHelp size={16} aria-hidden="true" />
                 </span>
                 <span>Trợ giúp</span>
               </button>
@@ -260,11 +226,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={logout}
               >
                 <span className="menu-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12"></line>
-                  </svg>
+                  <LuLogOut size={16} aria-hidden="true" />
                 </span>
                 <span>Đăng xuất</span>
               </button>
@@ -297,11 +259,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               }}
               aria-label="Tùy chọn tài khoản"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="5" cy="12" r="1.8" />
-                <circle cx="12" cy="12" r="1.8" />
-                <circle cx="19" cy="12" r="1.8" />
-              </svg>
+              <LuEllipsis size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -334,22 +292,6 @@ export const AppShell: React.FC<AppShellProps> = ({
               }} />
             )}
 
-            {activeItem === 'drive' && (
-              <div className="slot-container">
-                <div className="slot-header">
-                  <h2>Google Drive</h2>
-                </div>
-                <div className="slot-placeholder-card">
-                  <span className="slot-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m8 3 7 0 7 12-3.5 6H5L1.5 15Zm0 0 7 12M15 3 5 21M1.5 15H22" />
-                    </svg>
-                  </span>
-                  <h3>Đồng bộ Google Drive</h3>
-                </div>
-              </div>
-            )}
-
             {activeItem === 'history' && (
               <HistoryView onOpenSession={handleOpenSessionFromHistory} />
             )}
@@ -373,7 +315,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={() => setActiveModal(null)}
                 aria-label="Đóng hộp thoại"
               >
-                ✕
+                <LuX size={16} aria-hidden="true" />
               </button>
             </div>
 

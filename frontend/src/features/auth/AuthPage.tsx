@@ -1,3 +1,4 @@
+import { LuTriangleAlert, LuArrowRight, LuAtSign, LuBookOpen, LuCheck, LuEye, LuEyeOff, LuFileCheck, LuGraduationCap, LuLock, LuMail, LuNotebookPen, LuSearch, LuShieldCheck, LuUser } from 'react-icons/lu';
 import React, { useState } from 'react';
 import { useAuth } from './AuthContext';
 
@@ -150,31 +151,7 @@ export const AuthPage: React.FC = () => {
         {/* Top Brand Pill & Status */}
         <header className="auth-header-top">
           <a href="#" className="auth-brand-pill">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              style={{ flexShrink: 0 }}
-            >
-              <path
-                d="M4 5.5C4 4.67157 4.67157 4 5.5 4H10.5C11.3284 4 12 4.67157 12 5.5V19.5C12 18.6716 11.3284 18 10.5 18H5.5C4.67157 18 4 17.3284 4 16.5V5.5Z"
-                stroke="#F8FAFC"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M20 5.5C20 4.67157 19.3284 4 18.5 4H13.5C12.6716 4 12 4.67157 12 5.5V19.5C12 18.6716 12.6716 18 13.5 18H18.5C19.3284 18 20 17.3284 20 16.5V5.5Z"
-                stroke="#94A3B8"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-              />
-              <circle cx="16.5" cy="9.5" r="1.6" fill="#7CA0C8" />
-              <path d="M7 8.5H9.5" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M7 11.5H9.5" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <LuNotebookPen size={18} aria-hidden="true" style={{ flexShrink: 0 }} />
             <span>EduRAG-VN</span>
           </a>
 
@@ -199,19 +176,7 @@ export const AuthPage: React.FC = () => {
           <div className="rag-citation-card">
             <div className="rag-query-row">
               <span className="rag-search-icon-box">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <path d="m21 21-4.3-4.3"></path>
-                </svg>
+                <LuSearch size={12} aria-hidden="true" />
               </span>
               <p className="rag-query-text">
                 Điều kiện để một lược đồ quan hệ đạt dạng chuẩn 3NF là gì?
@@ -227,18 +192,7 @@ export const AuthPage: React.FC = () => {
               </p>
               <div className="rag-source-footer" style={{ marginTop: '8px' }}>
                 <div className="rag-source-chip">
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#7CA0C8"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                  </svg>
+                  <LuBookOpen size={12} aria-hidden="true" color="#7CA0C8" />
                   <span>Giáo trình Hệ cơ sở dữ liệu · Chương 4, Tr. 118</span>
                 </div>
                 <span className="rag-verified-label">Xác thực nguồn</span>
@@ -250,11 +204,7 @@ export const AuthPage: React.FC = () => {
           <div className="auth-feature-group">
             <div className="auth-feature-row">
               <div className="auth-feature-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                  <path d="M8 7h6"></path>
-                  <path d="M8 11h8"></path>
-                </svg>
+                <LuBookOpen size={16} aria-hidden="true" />
               </div>
               <div>
                 <h4 className="auth-feature-title">Sổ tay môn học thông minh</h4>
@@ -264,11 +214,7 @@ export const AuthPage: React.FC = () => {
 
             <div className="auth-feature-row">
               <div className="auth-feature-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <path d="m9 15 2 2 4-4"></path>
-                </svg>
+                <LuFileCheck size={16} aria-hidden="true" />
               </div>
               <div>
                 <h4 className="auth-feature-title">Hỏi đáp RAG có căn cứ</h4>
@@ -278,10 +224,7 @@ export const AuthPage: React.FC = () => {
 
             <div className="auth-feature-row">
               <div className="auth-feature-icon-box">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
+                <LuShieldCheck size={16} aria-hidden="true" />
               </div>
               <div>
                 <h4 className="auth-feature-title">Bảo mật &amp; Lưu trữ liên tục</h4>
@@ -336,14 +279,14 @@ export const AuthPage: React.FC = () => {
               {/* Toast / Alert Banners */}
               {successToast && (
                 <div className="auth-toast-alert success animate-toast">
-                  <span>✓</span>
+                  <span><LuCheck size={14} aria-hidden="true" /></span>
                   <span>{successToast}</span>
                 </div>
               )}
 
               {error && (
                 <div className="auth-toast-alert error animate-toast">
-                  <span>⚠️</span>
+                  <span><LuTriangleAlert size={18} aria-hidden="true" /></span>
                   <span>{error}</span>
                 </div>
               )}
@@ -362,10 +305,7 @@ export const AuthPage: React.FC = () => {
                       <label htmlFor="login-identifier">Tên đăng nhập hoặc Email</label>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                          </svg>
+                          <LuUser size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="login-identifier"
@@ -399,10 +339,7 @@ export const AuthPage: React.FC = () => {
                       </div>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                          </svg>
+                          <LuLock size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="login-password"
@@ -423,17 +360,9 @@ export const AuthPage: React.FC = () => {
                           aria-label="Ẩn hoặc hiện mật khẩu"
                         >
                           {showLoginPassword ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
-                              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
-                              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
-                              <line x1="2" x2="22" y1="2" y2="22"></line>
-                            </svg>
+                            <LuEyeOff size={16} aria-hidden="true" />
                           ) : (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                              <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
+                            <LuEye size={16} aria-hidden="true" />
                           )}
                         </button>
                       </div>
@@ -462,10 +391,7 @@ export const AuthPage: React.FC = () => {
                       className="academic-primary-btn"
                     >
                       <span>{submitting ? 'Đang xác thực...' : 'Đăng nhập'}</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
+                      <LuArrowRight size={16} aria-hidden="true" />
                     </button>
                   </form>
 
@@ -496,10 +422,7 @@ export const AuthPage: React.FC = () => {
                       </label>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                          </svg>
+                          <LuUser size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="reg-fullname"
@@ -518,10 +441,7 @@ export const AuthPage: React.FC = () => {
                       <label htmlFor="reg-username">Tên đăng nhập</label>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path>
-                          </svg>
+                          <LuAtSign size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="reg-username"
@@ -546,10 +466,7 @@ export const AuthPage: React.FC = () => {
                       <label htmlFor="reg-email">Địa chỉ Email</label>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                          </svg>
+                          <LuMail size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="reg-email"
@@ -574,10 +491,7 @@ export const AuthPage: React.FC = () => {
                       <label htmlFor="reg-password">Mật khẩu</label>
                       <div className="input-box-relative">
                         <span className="field-icon-left">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                          </svg>
+                          <LuLock size={16} aria-hidden="true" />
                         </span>
                         <input
                           id="reg-password"
@@ -598,17 +512,9 @@ export const AuthPage: React.FC = () => {
                           aria-label="Ẩn hoặc hiện mật khẩu"
                         >
                           {showRegPassword ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
-                              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
-                              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
-                              <line x1="2" x2="22" y1="2" y2="22"></line>
-                            </svg>
+                            <LuEyeOff size={16} aria-hidden="true" />
                           ) : (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                              <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
+                            <LuEye size={16} aria-hidden="true" />
                           )}
                         </button>
                       </div>
@@ -651,10 +557,7 @@ export const AuthPage: React.FC = () => {
                       className="academic-primary-btn"
                     >
                       <span>{submitting ? 'Đang khởi tạo tài khoản...' : 'Đăng ký tài khoản'}</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                      </svg>
+                      <LuArrowRight size={16} aria-hidden="true" />
                     </button>
                   </form>
 
@@ -675,20 +578,7 @@ export const AuthPage: React.FC = () => {
 
           {/* Academic Trust Footer Below Form Card */}
           <div className="academic-trust-footer">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#1B365D"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ flexShrink: 0 }}
-            >
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-            </svg>
+            <LuGraduationCap size={14} aria-hidden="true" style={{ flexShrink: 0 }} color="#1B365D" />
             <span>Dành cho sinh viên &amp; giảng viên các trường đại học tại Việt Nam</span>
           </div>
         </div>

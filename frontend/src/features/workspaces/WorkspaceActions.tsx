@@ -1,3 +1,4 @@
+import { LuEllipsis } from 'react-icons/lu';
 import { useEffect, useId, useRef, useState } from 'react';
 
 interface Props {
@@ -35,9 +36,7 @@ export function WorkspaceActions({ name, disabled, onRename, onDelete }: Props) 
           event.preventDefault(); setOpen(true);
         }
       }}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" />
-      </svg>
+      <LuEllipsis size={20} aria-hidden="true" />
     </button>
     {open && <div ref={menu} id={menuId} role="menu" aria-label={`Thao tác với ${name}`}
       className="workspace-menu-items" onKeyDown={event => {

@@ -1,3 +1,4 @@
+import { LuX, LuTriangleAlert, LuArrowRight, LuBookOpen, LuChevronDown, LuHistory, LuMessageSquare, LuPlus, LuSearch, LuSquarePen, LuTrash2 } from 'react-icons/lu';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../../api/client';
 import type { Workspace } from '../../api/types';
@@ -286,9 +287,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
       <header className="history-dash-header">
         <div className="history-dash-title-block">
           <div className="history-icon-badge">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7M12 7v5l3 2" />
-            </svg>
+            <LuHistory size={22} aria-hidden="true" />
           </div>
           <div>
             <h2 className="history-dash-title">Lịch sử hỏi AI</h2>
@@ -304,10 +303,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
           className="btn-dash-create"
           onClick={() => setIsCreatingModal(true)}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
+          <LuPlus size={16} aria-hidden="true" />
           <span>Bắt đầu hội thoại mới</span>
         </button>
       </header>
@@ -332,10 +328,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
             {isSearching ? (
               <div className="search-loading-spinner" aria-label="Đang tìm kiếm..." />
             ) : (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="search-ico">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+              <LuSearch size={15} aria-hidden="true" className="search-ico" />
             )}
             <input
               type="text"
@@ -351,7 +344,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                 onClick={() => setSearchQuery('')}
                 aria-label="Xóa tìm kiếm"
               >
-                ✕
+                <LuX size={16} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -384,7 +377,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
           </div>
         ) : error ? (
           <div className="history-dash-error">
-            <span>⚠️</span>
+            <span><LuTriangleAlert size={18} aria-hidden="true" /></span>
             <p>{error}</p>
             <button type="button" onClick={loadSessions} className="btn-dash-retry">
               Thử lại
@@ -393,11 +386,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
         ) : filteredSessions.length === 0 ? (
           <div className="history-dash-empty">
             <div className="empty-book-icon">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#7CA0C8" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-                <path d="M8 7h6"></path>
-                <path d="M8 11h8"></path>
-              </svg>
+              <LuBookOpen size={36} aria-hidden="true" color="#7CA0C8" />
             </div>
             <h3>{searchQuery ? 'Không tìm thấy cuộc trò chuyện phù hợp' : 'Chưa có cuộc trò chuyện nào'}</h3>
             <p>
@@ -447,9 +436,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                         >
                           <div className="row-left-content">
                             <div className="row-chat-icon" aria-hidden="true">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                              </svg>
+                              <LuMessageSquare size={20} aria-hidden="true" />
                             </div>
                             <div className="row-info-col">
                               <h4 className="row-title-text" title={session.title}>
@@ -457,10 +444,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                               </h4>
                               <div className="row-meta-line">
                                 <span className="row-ws-badge" title={wsName}>
-                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                                  </svg>
+                                  <LuBookOpen size={12} aria-hidden="true" />
                                   {wsName}
                                 </span>
                                 <span className="row-dot-sep">·</span>
@@ -487,10 +471,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                                   setNewTitle(session.title);
                                 }}
                               >
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                                </svg>
+                                <LuSquarePen size={15} aria-hidden="true" />
                               </button>
                               <button
                                 type="button"
@@ -498,18 +479,12 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                                 title="Xóa cuộc trò chuyện"
                                 onClick={() => setDeletingSession(session)}
                               >
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                  <polyline points="3 6 5 6 21 6"></polyline>
-                                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                                </svg>
+                                <LuTrash2 size={15} aria-hidden="true" />
                               </button>
                             </div>
 
                             <div className="row-open-indicator" title="Mở trong Sổ tay môn học">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                              </svg>
+                              <LuArrowRight size={16} aria-hidden="true" />
                             </div>
                           </div>
                         </div>
@@ -541,9 +516,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
                       <span className="load-more-count">
                         ({sessions.length} / {totalSessions})
                       </span>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                      </svg>
+                      <LuChevronDown size={15} aria-hidden="true" />
                     </>
                   )}
                 </button>
@@ -564,7 +537,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({ onOpenSession }) => {
         <div className="modal-backdrop" onClick={() => !isDeleting && setDeletingSession(null)}>
           <div className="modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <span className="modal-warn-icon">⚠️</span>
+              <span className="modal-warn-icon"><LuTriangleAlert size={18} aria-hidden="true" /></span>
               <h3>Xác nhận xóa cuộc trò chuyện</h3>
             </div>
             <div className="modal-body">

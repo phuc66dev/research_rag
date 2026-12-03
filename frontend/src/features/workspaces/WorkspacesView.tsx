@@ -1,3 +1,4 @@
+import { LuPlus, LuArrowLeft, LuBookOpen } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../../api/client';
 import type { Workspace } from '../../api/types';
@@ -15,10 +16,7 @@ interface Props {
 type WorkspaceDialog = { kind: 'rename' | 'delete'; workspace: Workspace };
 
 function BookIcon() {
-  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15" />
-  </svg>;
+  return <LuBookOpen size={24} aria-hidden="true" />;
 }
 
 function RequestError({ message, expired }: { message: string; expired?: boolean }) {
@@ -119,7 +117,7 @@ export function WorkspacesView({ startCreating = false, onOpenDocuments, onOpenS
   return <section className="workspaces-page" aria-labelledby="workspaces-title">
     {creating ? <>
       <button className="workspace-back" type="button" disabled={busy} onClick={closeCreate}>
-        <span aria-hidden="true">←</span> Sổ tay môn học
+        <LuArrowLeft size={16} aria-hidden="true" /> Sổ tay môn học
       </button>
       <header><h1 id="workspaces-title">Tạo sổ tay môn học</h1>
         <p>Đặt tên môn học để gom tài liệu vào một nơi.</p></header>
@@ -164,7 +162,7 @@ export function WorkspacesView({ startCreating = false, onOpenDocuments, onOpenS
         <h1 id="workspaces-title" ref={pageTitle} tabIndex={-1}>Sổ tay môn học</h1>
         <p>Tổ chức tài liệu theo từng môn học của bạn.</p>
       </div><button ref={createButton} type="button" className="workspace-primary" disabled={busy}
-        onClick={beginCreate}><span aria-hidden="true">＋</span> Tạo sổ tay</button></header>
+        onClick={beginCreate}><span aria-hidden="true"><LuPlus size={16} aria-hidden="true" /></span> Tạo sổ tay</button></header>
       <div className="workspace-toolbar">
         <div className="workspace-search"><label htmlFor="workspace-search">Tìm sổ tay</label>
           <input id="workspace-search" type="search" value={query} placeholder="Tìm theo tên hoặc mô tả…"
